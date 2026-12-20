@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the paper and identify the repository revision you used."
+title: "Finding a Row of Pascal's Triangle from Its Nonzero Entries"
+type: software
+authors:
+  - family-names: Petkov
+    given-names: Samuil
+url: "https://github.com/SamPetkov/pascal-row-search"
+preferred-citation:
+  type: article
+  title: "Finding a Row of Pascal's Triangle from Its Nonzero Entries"
+  authors:
+    - family-names: Petkov
+      given-names: Samuil
+  year: 2026

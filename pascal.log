@@ -1,0 +1,9 @@
+p=3 digits=1 rows=3 lower=2 optimum=2 separate=2
+p=3 digits=2 rows=9 lower=4 optimum=4 separate=4
+p=3 digits=3 rows=27 lower=5 optimum=6 separate=6
+p=3 digits=4 rows=81 lower=7 optimum=8 separate=8
+p=3 digits=5 rows=243 lower=8 optimum=10 separate=10
+p=5 digits=2 rows=25 lower=5 optimum=5 separate=6
+p=5 digits=3 rows=125 lower=7 optimum=8 separate=9
+p=7 digits=2 rows=49 lower=6 optimum=6 separate=6
+p=11 digits=2 rows=121 lower=7 optimum=7 separate=8

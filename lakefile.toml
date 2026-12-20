@@ -1,0 +1,57 @@
+name = "pascal_rows"
+version = "0.1.0"
+defaultTargets = ["PascalRows", "FiveDigits", "Ternary", "PascalOracle", "PascalTrees", "TernaryRows", "DigitEncoding", "SixDigits", "PascalRate", "SixRows", "TernaryBound", "SearchPrinciples", "ThreeDigits", "PascalResults", "TreeStatistics"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fabf563a7c95a166b8d7b6efca11c8b4dc9d911f"
+
+[[lean_lib]]
+name = "PascalRows"
+
+[[lean_lib]]
+name = "FiveDigits"
+
+[[lean_lib]]
+name = "Ternary"
+
+[[lean_lib]]
+name = "PascalOracle"
+
+[[lean_lib]]
+name = "PascalTrees"
+
+[[lean_lib]]
+name = "TernaryRows"
+
+[[lean_lib]]
+name = "DigitEncoding"
+
+[[lean_lib]]
+name = "SixDigits"
+
+[[lean_lib]]
+name = "PascalRate"
+
+[[lean_lib]]
+name = "SixRows"
+
+[[lean_lib]]
+name = "TernaryBound"
+
+[[lean_lib]]
+name = "SearchPrinciples"
+
+[[lean_lib]]
+name = "ThreeDigits"
+
+[[lean_lib]]
+name = "PascalResults"
+
+[[lean_lib]]
+name = "TreeStatistics"

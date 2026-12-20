@@ -1,0 +1,28 @@
+Sun 20 Dec 2026 07:36:21 PM UTC
+Lean (version 4.31.0, x86_64-unknown-linux-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+ff27c9aae8fd5adfdff3ddca9062a8664fac88f9af307f17d741fe8a64594b03  TreeStatistics.lean
+a2e89b28575165b79c63f0c1b4ed83da16dcdcafe754b181952db4401268169c  PascalRows.lean
+a967409cf44df139f6da5dd6f24a7bf4a3103edc93b331720325741155bf6d86  FiveDigits.lean
+'TreeStatistics.histGet_addHist' does not depend on any axioms
+'TreeStatistics.histGet_depthHist' does not depend on any axioms
+'TreeStatistics.histSum_addHist' depends on axioms: [propext, Quot.sound]
+'TreeStatistics.histSum_depthHist' depends on axioms: [propext, Quot.sound]
+'TreeStatistics.histGet_eq_zero_of_length_le' depends on axioms: [propext, Quot.sound]
+'TreeStatistics.leaves_eq_yes_add_no' does not depend on any axioms
+'TreeStatistics.fiveDigits_depthHist' does not depend on any axioms
+'TreeStatistics.fiveDigits_total_leaves' depends on axioms: [propext, Quot.sound]
+'TreeStatistics.fiveDigits_leavesAtDepth' depends on axioms: [propext, Quot.sound]
+'TreeStatistics.fiveDigits_histogram' depends on axioms: [propext, Quot.sound]
+'TreeStatistics.fiveDigits_root_threshold' does not depend on any axioms
+'TreeStatistics.passes5_root' does not depend on any axioms
+'TreeStatistics.fiveDigits_yes_branch' does not depend on any axioms
+'TreeStatistics.fiveDigits_no_branch_leaves' depends on axioms: [propext, Quot.sound]
+'TreeStatistics.fiveDigits_no_threshold' does not depend on any axioms
+'TreeStatistics.passes5_no' does not depend on any axioms
+'TreeStatistics.fiveDigits_subsequent_thresholds' does not depend on any axioms
+'TreeStatistics.passes5_no_no' does not depend on any axioms
+'TreeStatistics.tree11_root' does not depend on any axioms
+'TreeStatistics.tree5_thresholds_and_splits' does not depend on any axioms
+replaying TreeStatistics
+REPLAY PASS
+Sun 20 Dec 2026 07:36:49 PM UTC

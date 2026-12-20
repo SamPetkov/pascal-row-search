@@ -1,0 +1,20 @@
+Sun 20 Dec 2026 07:06:53 PM UTC
+Lean (version 4.31.0, x86_64-unknown-linux-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+0d44df244ae7f207ea83b660ea241ad22456df1b00a7365475cf71a68e8c4513  PascalOracle.lean
+a2e89b28575165b79c63f0c1b4ed83da16dcdcafe754b181952db4401268169c  PascalRows.lean
+a967409cf44df139f6da5dd6f24a7bf4a3103edc93b331720325741155bf6d86  FiveDigits.lean
+'PascalOracle.choose_mod_prime_eq_prod_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.choose_mod_prime_ne_zero_iff_digits_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.choose_mod_prime_ne_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.fine_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.QueryTree.card_le_two_pow_depth_of_injective_on' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PascalOracle.QueryTree.pow_le_two_pow_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.QueryTree.clog_le_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.composeTree_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.eq2_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.pascalCost_subadditive' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PascalOracle
+REPLAY PASS
+Sun 20 Dec 2026 07:07:39 PM UTC

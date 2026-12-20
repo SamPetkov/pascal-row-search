@@ -1,0 +1,15 @@
+Sun 20 Dec 2026 07:22:04 PM UTC
+Lean (version 4.31.0, x86_64-unknown-linux-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+ad47f7e0f3d71d6db6e83b9f00f76aa60a2b13db78aaad8a694bc541a580f0b9  TernaryBound.lean
+7fff581ba9174a6d2a744dd5363ed26a2f933ca3ce71af92297630807cdd0256  DigitEncoding.lean
+0d44df244ae7f207ea83b660ea241ad22456df1b00a7365475cf71a68e8c4513  PascalOracle.lean
+a2e89b28575165b79c63f0c1b4ed83da16dcdcafe754b181952db4401268169c  PascalRows.lean
+a967409cf44df139f6da5dd6f24a7bf4a3103edc93b331720325741155bf6d86  FiveDigits.lean
+'PascalOracle.mixed_ternary_binary_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.mixed_ternary_binary_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.ternary_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.ternary_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.pascalCost_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TernaryBound
+REPLAY PASS
+Sun 20 Dec 2026 07:23:58 PM UTC

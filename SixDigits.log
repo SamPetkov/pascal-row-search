@@ -1,0 +1,14 @@
+Sun 20 Dec 2026 07:16:56 PM UTC
+Lean (version 4.31.0, x86_64-unknown-linux-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+4079fd43f7ac52c871ffa742b3daa03d3ca35ce1f029ba67dd51498ccbf701f5  SixDigits.lean
+SixDigits.lean:97:27: warning: Try `simp at hx` instead of `simpa using hx`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'SixDigits.no_four_all_no_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixDigits.no_depth_14_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixDigits.depth_ge_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixDigits.exists_depth_15_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixDigits.T_five_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SixDigits
+REPLAY PASS
+Sun 20 Dec 2026 07:18:38 PM UTC

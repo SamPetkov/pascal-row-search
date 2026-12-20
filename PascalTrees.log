@@ -1,0 +1,32 @@
+Sun 20 Dec 2026 07:08:53 PM UTC
+Lean (version 4.31.0, x86_64-unknown-linux-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+fab665c6d563214d3e4ec3ba1907b25cfb5e52da2a39529b9a7fd56ab9149eb7  PascalTrees.lean
+0d44df244ae7f207ea83b660ea241ad22456df1b00a7365475cf71a68e8c4513  PascalOracle.lean
+a2e89b28575165b79c63f0c1b4ed83da16dcdcafe754b181952db4401268169c  PascalRows.lean
+a967409cf44df139f6da5dd6f24a7bf4a3103edc93b331720325741155bf6d86  FiveDigits.lean
+'PascalOracle.fiveTree_bounded' depends on axioms: [propext]
+'PascalOracle.treeFiveDigits_depth' depends on axioms: [propext]
+'PascalOracle.treeFiveDigits_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.five_digits_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.pascalCost_five_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.tree5x5_depth' depends on axioms: [propext, Quot.sound]
+'PascalOracle.tree5x5_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.pascalCost_five_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.tree11x11_depth' depends on axioms: [propext, Quot.sound]
+'PascalOracle.tree11x11_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.pascalCost_eleven_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+PascalTrees.lean:485:41: warning: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  simp only [PascalRows.run, hc,̵ ̵↓̵r̵e̵d̵u̵c̵e̵I̵t̵e̵] at hrun
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PascalOracle.pascalCost_prime_two_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.pascalCost_five_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.pascalCost_five_le_two_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.pascalCost_five_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.pascalCost_five_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PascalTrees
+REPLAY PASS
+Sun 20 Dec 2026 07:10:00 PM UTC

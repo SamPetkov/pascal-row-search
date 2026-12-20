@@ -1,0 +1,15 @@
+Sun 20 Dec 2026 07:25:03 PM UTC
+Lean (version 4.31.0, x86_64-unknown-linux-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+840526d6d367bc9ecefd2f9ebf20a8edf2c888dbd615347287f554a9b308c599  ThreeDigits.lean
+7fff581ba9174a6d2a744dd5363ed26a2f933ca3ce71af92297630807cdd0256  DigitEncoding.lean
+fab665c6d563214d3e4ec3ba1907b25cfb5e52da2a39529b9a7fd56ab9149eb7  PascalTrees.lean
+0d44df244ae7f207ea83b660ea241ad22456df1b00a7365475cf71a68e8c4513  PascalOracle.lean
+a2e89b28575165b79c63f0c1b4ed83da16dcdcafe754b181952db4401268169c  PascalRows.lean
+a967409cf44df139f6da5dd6f24a7bf4a3103edc93b331720325741155bf6d86  FiveDigits.lean
+'PascalOracle.card_survivingBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.card_survivingBox_eq_inclExcl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.five_three_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalOracle.pascalCost_five_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ThreeDigits
+REPLAY PASS
+Sun 20 Dec 2026 07:25:43 PM UTC

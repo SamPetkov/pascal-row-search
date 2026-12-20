@@ -1,0 +1,12 @@
+Sun 20 Dec 2026 06:53:39 PM UTC
+Lean (version 4.31.0, x86_64-unknown-linux-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+c9b69e06996ea0fdcb60043261ce211e6c56cbc5612143a7ef4f7d240bd8860b  Ternary.lean
+'Ternary.ternary_lower_bound_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.ternary_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.upperTree_correct' depends on axioms: [propext, Quot.sound]
+'Ternary.upperTree_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.ternary_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.T3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Ternary
+REPLAY PASS
+Sun 20 Dec 2026 06:54:32 PM UTC

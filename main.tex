@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper,twoside,onecolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage[width=150mm,height=236mm,centering,headheight=15pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage[scaled=1.055]{cochineal}
+\usepackage{amsmath}
+\usepackage[cochineal,scaled=1.045]{newtxmath}
+\usepackage[expansion=false]{microtype}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr}
+\usepackage{tikz}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=small,labelfont=sc,labelsep=period,margin=1em]{caption}
+\definecolor{ink}{HTML}{183C58}
+\definecolor{copper}{HTML}{A3441D}
+\usepackage[colorlinks=true,pdfencoding=auto]{hyperref}
+\hypersetup{pdfauthor={Samuil Petkov},pdftitle={Finding a Row of Pascal's Triangle from Its Nonzero Entries}}
+\linespread{1.075}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\bibsep}{1.35pt plus .2pt}
+\renewcommand{\bibfont}{\linespread{1.04}\small}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setcounter{topnumber}{2}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.72}
+\renewcommand{\textfraction}{.12}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\scshape Samuil Petkov}
+\fancyhead[CO]{\small\scshape Finding a row of Pascal’s triangle}
+\renewcommand{\headrulewidth}{0pt}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}
+  {-2.7ex \@plus -.6ex \@minus -.3ex}{1.25ex \@plus .25ex}
+  {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}
+  {-2ex \@plus -.5ex \@minus -.3ex}{.85ex \@plus .2ex}
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\@seccntformat[1]{\csname the#1\endcsname.\enspace}
+\renewcommand\maketitle{%
+  \thispagestyle{plain}%
+  \begingroup\centering
+  {\fontsize{19}{23}\selectfont\bfseries\@title\par}
+  \vspace{12pt}%
+  {\large\scshape\@author\par}
+  \vspace{4pt}%
+  {\small Department of Physics, \'Ecole normale sup\'erieure, Universit\'e PSL, Paris, France\par}
+  
+  {\small\@date\par}
+  \endgroup\vspace{12pt}}
+\makeatother
+\renewenvironment{abstract}
+  {\begin{list}{}{\leftmargin=1.6em\rightmargin=1.6em\topsep=2pt}
+   \item\relax\small\noindent\textsc{Abstract.}\enspace\ignorespaces}
+  {\end{list}\vspace{6pt}}
+
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\dd}{\mathcal D}
+\definecolor{CrossRef}{HTML}{174CA0}
+\definecolor{CitationGreen}{HTML}{006955}
+\definecolor{ExternalLink}{HTML}{802F3E}
+\definecolor{ProofLink}{HTML}{693A90}
+\hypersetup{colorlinks=true,linkcolor=CrossRef,citecolor=CitationGreen,urlcolor=ExternalLink,filecolor=ProofLink,pdfborder={0 0 0}}
+\providecommand{\proofhref}[2]{\href{#1}{\textcolor{ProofLink}{#2}}}
+\begin{document}
+\title{Finding a Row of Pascal's Triangle\\from Its Nonzero Entries}
+\author{Samuil Petkov}
+\date{December 2026}
+\maketitle
+\begin{abstract}
+Let $p$ be prime. A row of Pascal's triangle is chosen among rows $0$ through $p^d-1$. Each question specifies a column and reveals whether the entry in that column is divisible by $p$. We seek the fewest questions needed in the worst case, allowing each choice to depend on the earlier answers. Modulo three the exact cost is $2d$, the same as for reading the digits separately. Modulo five a single question about two digits can save a step. We give a strategy that distinguishes all $3125$ five-digit rows in twelve questions. For six digits we prove that fifteen questions are necessary and sufficient. The lower bound uses only the first four questions along one branch of the search.
+\end{abstract}
+
+\section{Recovering an unknown row}
+
+Suppose that we know the row number $n$ is between $0$ and $24$. We may choose a column $k$ of Pascal's triangle and ask whether the entry $\binom nk$ is nonzero modulo five. We learn only yes or no. We may choose the next column after hearing the answer.
+
+How much does one answer tell us? Write $n=x+5y$, where $x$ and $y$ each belong to $\{0,1,2,3,4\}$. In column one the entry is $n$ itself. A yes answer tells us that $x$ is positive, and gives no information about $y$. In column seven, a yes answer means that \emph{both} $x\ge2$ and $y\ge1$. The reason for this difference is the base-five expansion $7=2+5\cdot1$.
+
+The table follows the search when the hidden row happens to be $18$. The fourth column describes all the rows still possible after each answer.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{rlllr}
+\toprule
+Column & Question about the digits & Answer & Remaining digits & Rows left\\
+\midrule
+$7$ & $x\ge2$ and $y\ge1$ & Yes & $2\le x\le4,\ 1\le y\le4$ & $12$\\
+$3$ & $x\ge3$ & Yes & $3\le x\le4,\ 1\le y\le4$ & $8$\\
+$4$ & $x\ge4$ & No & $x=3,\ 1\le y\le4$ & $4$\\
+$15$ & $y\ge3$ & Yes & $x=3,\ 3\le y\le4$ & $2$\\
+$20$ & $y\ge4$ & No & $x=3,\ y=3$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last answer gives $n=3+5\cdot3=18$. This calculation concerns just one row. To guarantee a cost of five, we must also specify what to do if the first answer is no, or if any later answer changes. Section~\ref{sec:pair} gives the complete strategy. It saves one question in the worst case compared with determining the two digits separately.
+
+\subsection{Which digits does a column test?}
+Now fix a prime $p$ and a positive integer $d$. The unknown row index $n$ satisfies $0\le n<p^d$, so it has $d$ base-$p$ digits if we include leading zeros. A question names a column $k$, and the answer is yes if $p$ does not divide $\binom nk$. Write $n=\sum_{i=0}^{d-1}x_i p^i$ and $k=\sum_{i=0}^{d-1}a_i p^i$, with digits between zero and $p-1$. We number rows and columns from zero and allow $0\le k<p^d$ and use $\binom nk=0$ for $k>n$. By Lucas's theorem~\cite{original,lucas},
+\begin{equation}
+ \binom nk\not\equiv0\pmod p
+ \quad\Longleftrightarrow\quad
+ x_i\ge a_i\ \text{for every }i .
+ \label{luc}
+\end{equation}
+Indeed, over the field of $p$ elements,
+$(1+z)^n=\prod_i(1+z^{p^i})^{x_i}$.
+To obtain $z^k$ we must choose the term of degree $a_i p^i$ from factor $i$, by uniqueness of the base-$p$ expansion. This term exists precisely when $a_i\le x_i$. Its coefficient $\binom{x_i}{a_i}$ is then nonzero modulo $p$, since every factorial in it involves integers smaller than $p$.
+
+Write $x=(x_0,\ldots,x_{d-1})$ and $a=(a_0,\ldots,a_{d-1})$. We call $a_i$ the threshold for digit $i$. Thus the columns that give a yes answer form the box of integer points between $0$ and $x$ in digit coordinates. For instance, $7=2+5\cdot1$ gives the two thresholds in the opening example. Counting its points gives Fine's formula $\prod_i(1+x_i)$~\cite{fine}. Rowland extends the count to prime powers~\cite{rowland}, while Rousseau and Rousseau study geometric patterns in the triangle~\cite{tiling}. Other ways of accessing the entries include computing congruences with finite automata~\cite{diag,auto} and reading a sequence from a column of a cellular automaton~\cite{columns,real}. Here the box itself is hidden. We choose where to test membership and try to recover its far corner.
+
+\subsection{Counting questions}
+An adaptive strategy chooses its next column from the answers so far. We represent a deterministic strategy by a binary tree. Each internal node gives a question, its two branches correspond to yes and no, and each leaf names a row. The depth is the largest number of questions on a path to a leaf. Let $T_p(d)$ be the minimum depth of a tree that identifies every row correctly. Such a tree needs at least one leaf for each of the $p^d$ rows. A binary tree of depth $h$ has at most $2^h$ leaves. This gives the lower bound below, where $\ceil{u}$ is the least integer at least $u$, and $\fl{u}$ the greatest integer at most $u$.
+\begin{equation}
+ \ceil{d\log_2 p}\le T_p(d)\le d\ceil{\log_2 p}.
+ \label{bounds}
+\end{equation}
+For the upper bound we test a single digit by setting all other thresholds to zero. Choosing the middle threshold at each step halves the remaining range, up to rounding. This is binary search. It takes at most $\ceil{\log_2 p}$ questions per digit. 
+
+If we have to choose every column in advance, the exact cost is $d(p-1)$. Indeed, start at the all-zero vector and increase one digit at a time by one until all digits equal $p-1$. The resulting chain has $d(p-1)+1$ points. Each test changes value at most once along it. Asking every positive threshold for each digit separately attains the bound. For every pair of rows, at least one test gives different answers. Such a collection of tests is called a separating family~\cite{katona}.
+
+\section{Why joint questions do not help modulo three}
+
+A digit in base three has the possible values $0,1,2$. We can identify it by first asking whether it is at least one and, if necessary, whether it is at least two. This gives an upper bound of $2d$ questions. The difficulty is to show that questions involving several digits cannot improve it.
+For every $d\ge1$,
+\begin{equation}
+                         T_3(d)=2d .
+ \label{three}
+\end{equation}
+We prove the lower bound by constructing answers consistent with at least one vector in $\{0,1\}^d$. Even after identifying that vector among the binary possibilities, the search must distinguish it from every vector obtained by changing a one to a two.
+
+\subsection{Constructing a consistent sequence of answers}
+
+Imagine answering the questions without choosing all the digits at the outset. We assign a digit only when forced to do so by the rule below. Our task is to keep at least one row consistent with every answer given so far.
+
+First consider the questions with a threshold two. Answer no to each. No vector in the binary cube $\{0,1\}^d$ can meet such a threshold. Every remaining question asks whether a specified set of digits are all ones. Equivalently it tests whether the set contains a zero, with the answer reversed. This is the usual group testing question~\cite{group,comp}. We need a bound that depends on how many zeros the answers eventually produce.
+
+For example, suppose a question asks whether $x_0$ and $x_1$ are both at least one. We may answer no without deciding which of the two is zero. We record the pair $\{0,1\}$ as a reminder that one of these digits must eventually be zero. If the next question asks only whether $x_0\ge1$, we can set $x_0=0$. The pair has served its purpose and $x_1$ is still free.
+
+In general, call a coordinate free if we have not yet assigned its value. A recorded set of free coordinates carries the requirement that at least one of them is zero. Start with no requirements. For each question containing only thresholds zero and one, ignore the zero thresholds. If a tested digit is already assigned zero, answer no. Otherwise discard assigned ones and let $S$ be the remaining set.
+
+\begin{itemize}
+\item If $S$ is empty, answer yes.
+\item If $|S|\ge2$, answer no and record $S$.
+\item If $S=\{i\}$ and $i$ occurs in a recorded set, assign $x_i=0$, answer no and erase all sets containing $i$. Otherwise, for a singleton assign $x_i=1$ and answer yes.
+\end{itemize}
+
+The earlier answers remain consistent. Every erased requirement is permanently satisfied by its assigned zero. No surviving set shrinks. An assigned zero removes every requirement it meets, and an assigned one belongs to none. In particular every recorded set still has at least two free coordinates. Setting all free coordinates to zero always works. So does changing any one free coordinate to one. Hence a correct search must make $d$ singleton assignments.
+
+\subsection{Counting the questions on this path}
+
+Suppose the final binary vector has $z$ zeros. Each of them erased at least one previously recorded set. These are $z$ distinct earlier questions, in addition to the $d$ assignments. The resulting path has used at least $d+z$ questions without a threshold two.
+
+Now raise any one of the $d-z$ ones to two. All questions without a threshold two have identical answers. To distinguish this alternative, some question on the original path must have threshold two at the raised coordinate and nowhere else. If no such question occurred, the promoted vector would follow exactly the same path. A single such question cannot serve two coordinates. The total is at least
+\[
+                       d+z+(d-z)=2d .
+\]
+This proves (\ref{three}). Notice why the count is independent of the binary vector we end up with. Each zero required an earlier question to record a set. Each one requires a separate question to exclude a two.
+
+The same argument gives the exact cost $2d+e$ when $d$ digits take values in $\{0,1,2\}$ and another $e$ take values in $\{0,1\}$. Searching each coordinate separately attains this bound. Fix the binary coordinates at zero and consider the $e$ alternatives obtained by raising one of them to one. Each needs its own question with a positive binary threshold.
+
+\section{A five-question strategy for two digits modulo five}\label{sec:pair}
+Return to $n=x+5y$. With two independent searches the worst case costs six questions, since each digit has five possible values. To use only five questions we start with column seven. There are two cases.
+
+\smallskip\noindent
+\textit{The first answer is yes.}
+There are three possibilities for $x$, namely $2,3,4$, and four for $y$, namely $1,2,3,4$. Binary search uses at most two questions per digit. We can therefore finish in four more questions. The example in Section~1 followed this branch.
+
+\smallskip\noindent
+\textit{The first answer is no.}
+There are thirteen possibilities left. If $y$ is positive then $x$ can only be $0$ or $1$. If $y=0$, all five values of $x$ are still possible. Our second question, in column ten, asks whether $y\ge2$.
+\begin{itemize}
+\item If yes, the possibilities are $x\in\{0,1\}$ and $y\in\{2,3,4\}$. One question determines $x$ and two determine $y$.
+\item If no, then $y$ is zero or one. Ask whether $x\ge2$. A yes forces $y=0$ and leaves $x\in\{2,3,4\}$. A no leaves $x,y\in\{0,1\}$. In either case two more questions suffice.
+\end{itemize}
+
+Every path uses at most five questions. Four would give at most $2^4=16$ different answer sequences for $25$ rows. Hence $T_5(2)=5$.
+
+We may now group the digits of a longer row into pairs. Each pair costs five questions. If $d$ is odd, one digit remains and costs three more. Thus
+\[
+ T_5(d)\le5\fl{d/2}+3(d\bmod 2).
+\]
+
+\section{Optimal splits and the eleven-by-eleven square}
+For a finite set $S$ of possible points and a threshold vector $a$, put $S_a=\{x\in S:x\ge a\}$, using coordinatewise order. Let $C(S)$ be the optimal remaining depth. It vanishes on singletons and otherwise satisfies
+\begin{equation}
+ C(S)=1+\min_a\max\{C(S_a),C(S\setminus S_a)\},
+ \label{rec}
+\end{equation}
+where the minimum is over questions for which both answer sets are nonempty. The maximum accounts for the worse of the two answers. Taking the minimum chooses the best first question, and the extra one counts that question itself. Every strategy starts with such a split after redundant questions are removed, and the two children may be solved independently.
+
+For a concrete example take $p=11$ and $d=2$. All possible pairs of digits form an $11\times11$ square. Applying (\ref{rec}) gives a depth-seven tree. Its first threshold is $(5,1)$. A yes means that $x$ is one of the six digits from $5$ to $10$ and $y$ is one of the ten positive digits. This leaves $6\cdot10=60$ points on the yes branch and $121-60=61$ on the no branch. The \proofhref{https://github.com/SamPetkov/pascal-row-search/blob/main/tree-11.json}{full tree} is supplied with the paper. Each internal node lists the column $i+11j$ and its yes and no subtrees. Each leaf lists the answer $x+11y$. Direct evaluation on all 121 points verifies the upper bound. The lower bound follows from $121>64$.
+
+There is a useful consequence for large primes. For $j\ge0$, let $m=2^j$. Whenever $8m<p\le11m$,
+\begin{equation}
+                    T_p(2)=7+2j .
+ \label{scale}
+\end{equation}
+Run the same seven questions on the coarse coordinates $\fl{x/m},\fl{y/m}$. A threshold $i$ there is exactly the threshold $im$ here. A threshold beyond the last digit gives a known no and can be skipped. Each coordinate then has at most $m$ possibilities left, costing at most $j$ questions. Conversely $p^2>2^{6+2j}$, which gives the lower bound. Reading the digits separately costs $8+2j$ in the worst case.
+
+\section{Blocks of three to six digits modulo five}
+\subsection{Three digits}
+For $p=5$ the first three values of $T_p(d)$ are $3,5,8$. For three digits, a depth-seven tree would have to split 125 points into two sets of size at most 64. Its yes branch would contain between 61 and 64 points. Of these numbers only 64 is a product of three integers in $[1,5]$, so the first threshold must be $(1,1,1)$. The no branch contains 61 points. At most six questions remain, so the next question must split these points into two sets of size at most $32$. Each set must therefore have between $29$ and $32$ points. For a second threshold, if its full box has side lengths $a,b,c$, the number of yes answers on this branch is
+\[
+ abc-\min(a,4)\min(b,4)\min(c,4).
+\]
+With zero, one, two or three sides equal to five, the respective values are zero, at most 16, a multiple of nine, or 61. None lies between 29 and 32. This rules out depth seven, and the two-digit construction gives eight.
+
+\subsection{Four and five digits}
+Four digits take ten questions. The lower bound in (\ref{bounds}) gives ten, and two pairs cost five questions each. Five digits are different. On $5^5=3125$ inputs the search (\ref{rec}) yields a tree of depth 12. Its first question asks whether the first three digits are all positive. A yes leaves a box of size $4^3\cdot5^2$. Read those first three digits in six questions and use five for the last two. On the no branch the next question asks whether the first and fourth digits are positive. The supplied tree has one leaf at depth ten, 968 at depth eleven and 2156 at depth twelve. In the search, a branch with $u$ questions left is discarded as soon as it contains more than $2^u$ points. Evaluation of the tree uses only (\ref{luc}). As $3125>2^{11}$, the cost is optimal.
+
+\subsection{Why fourteen questions cannot identify six digits}
+Five digits followed by one cost 15. A tree of depth 14 would have room for $16384$ leaves, slightly more than the $15625$ required. We can rule it out by considering a branch on which every answer is no.
+
+To see what rules out a split, suppose first that fourteen questions are available. Either answer to the first question leaves thirteen questions, enough for at most $2^{13}=8192$ rows. The yes branch must therefore contain at least $15625-8192=7433$ rows and at most $8192$. A question with digit thresholds $a_1,\ldots,a_6$ has exactly $\prod_{\ell=1}^6(5-a_\ell)$ yes answers. Only two products of six integers between one and five fall in this range, namely $7500$ and $8000$. Up to reordering the digits, the first test is therefore $000012$ or $000111$. Here $000012$ means that the first four digits are unrestricted, the fifth is at least one and the sixth is at least two.
+
+It suffices to find a single sequence of answers on which every proposed search exceeds the budget. We always follow the no branch. For example, a no to $000012$ leaves $15625-7500=8125$ rows. Each answer to the next question must leave at most $4096$ of them. Thus between $4029$ and $4096$ of the remaining rows must answer yes. No threshold gives such a split.
+
+To check this assertion and repeat the argument for the other first test, we need a way to count the rows that remain. After $j$ such answers write $H=(a_1,\ldots,a_j)$ for the list of threshold vectors, with $a_{i\ell}$ the threshold for coordinate $\ell$ in test $i$. Each no removes the box on which that test would have answered yes. Subtracting these boxes and correcting for their intersections gives the number $V(H)$ of remaining rows by inclusion--exclusion,
+\begin{equation}
+ V(H)=\sum_{I\subseteq\{1,\ldots,j\}}(-1)^{|I|}
+ \prod_{\ell=1}^6\left(5-\max_{i\in I}a_{i\ell}\right),
+\end{equation}
+where the empty maximum is zero. Let $(H,a)$ denote the history obtained by appending $a$. The two new branches have room for at most $2^{13-j}$ leaves each, so both $V(H,a)$ and $V(H)-V(H,a)$ must be at most $2^{13-j}$. We can freely permute coordinates with identical histories. Thus it suffices to try next digits in increasing order, allowing ties, within each class of identical columns.
+
+\begin{table}[htbp]
+\caption{All possible continuations along the no branch of a putative depth-14 tree. A string lists the six thresholds in coordinate order. The last two lines group histories by the number $V$ of rows left.}
+\centering\normalsize\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lrl}
+\toprule
+Previous tests & $V$ & Possible next tests\\
+\midrule
+None & 15625 & 000012, 000111\\
+000012 &8125& none\\
+000111 &7625& 001001, 012000, 111000\\
+000111, 001001 &4025& 000110, 001010, 011000\\
+000111, 012000 &3965& 101000, 110000\\
+000111, 111000 &3721& none\\
+Three histories &2025& none\\
+Two histories &2013& none\\
+\bottomrule
+\end{tabular}
+\label{cuts}
+\end{table}
+
+Each row of Table~\ref{cuts} lists all tests that pass this size check, up to permutations of digits with the same history. A test listed in the table need not lead to a successful strategy. It merely leaves enough room on each branch. The first test $000012$ fails at the second step. Starting with $000111$ gives three possible second questions, then five possible histories of length three. None admits a fourth question. This rules out depth fourteen and proves $T_5(6)=15$.
+
+\section{The cost per digit}
+We may search two blocks separately by setting the thresholds outside each block to zero. This proves subadditivity, $T_5(d+e)\le T_5(d)+T_5(e)$. For any fixed block size $m$ write $d=km+j$ with $0\le j<m$. Then $T_5(d)\le kT_5(m)+3j$. Dividing by $d$ and letting $d$ grow shows that the upper limit is at most $T_5(m)/m$ for every $m$. The ratios therefore converge to their infimum. The leaf count and the five-digit tree give
+\[
+  \log_2 5\le\lim_{d\to\infty}T_5(d)/d\le12/5.
+\]
+Seven digits take 17 questions by (\ref{bounds}) and the five-plus-two construction. The first seven values are consequently $3,5,8,10,12,15,17$.
+
+At eight digits, counting leaves gives a lower bound of 19. Splitting the digits into five and three costs $12+8=20$. Six and two give $15+5=20$. A saving of one question here would persist at every multiple of eight, lowering our bound on the cost per digit from $12/5$ to $19/8$. Is there a tree of depth 19?
+
+\section*{Proofs and certificates}
+Lean verifies the general bounds, the split rule, the ternary and mixed cases, the scaling law and the limiting bounds. It proves all seven values modulo five for queries about binomial coefficients. Lean also counts the leaves at each depth of the five-digit tree. As a check on the translation, we followed all 3125 paths a second time, evaluating the binomial coefficients directly. The \proofhref{https://github.com/SamPetkov/pascal-row-search}{companion repository} contains the \proofhref{https://github.com/SamPetkov/pascal-row-search/blob/main/PascalResults.lean}{Lean theorems}, the \proofhref{https://github.com/SamPetkov/pascal-row-search/blob/main/tree-3125.json}{five-digit decision tree} and the code for reproducing Table~\ref{cuts}. AI assisted in the mathematical development, computation and writing.
+
+\begin{thebibliography}{12}
+\bibitem{original} \'E.~Lucas, \href{https://www.fq.math.ca/simply-periodic.html}{Th\'eorie des fonctions num\'eriques simplement p\'eriodiques}, Am. J. Math. \textbf{1}, Sec.~XXI, 229--230 (1878).
+\bibitem{lucas} R.~Me\v{s}trovi\'c, \href{https://arxiv.org/abs/1409.3820}{Lucas' theorem: Its generalizations, extensions and applications}, arXiv:1409.3820.
+\bibitem{fine} N.~J. Fine, \href{https://doi.org/10.2307/2304500}{Binomial coefficients modulo a prime}, Am. Math. Monthly \textbf{54}, 589 (1947).
+\bibitem{rowland} E.~Rowland, \href{https://arxiv.org/abs/1001.1783}{The number of nonzero binomial coefficients modulo $p^\alpha$}, arXiv:1001.1783.
+\bibitem{tiling} E.~Rousseau and G.~Rousseau, \href{https://arxiv.org/abs/2609.08343}{Pascal tiling and congruences modulo $N$ in Pascal's triangle}, arXiv:2609.08343.
+\bibitem{diag} E.~Rowland and R.~Yassawi, \href{https://arxiv.org/abs/1310.8635}{Automatic congruences for diagonals of rational functions}, arXiv:1310.8635.
+\bibitem{auto} E.~Rowland and R.~Yassawi, \href{https://arxiv.org/abs/2408.00750}{Algebraic power series and their automatic complexity modulo prime powers}, arXiv:2408.00750.
+\bibitem{columns} E.~Rowland and R.~Yassawi, \href{https://arxiv.org/abs/1209.6008}{A characterization of $p$-automatic sequences as columns of linear cellular automata}, arXiv:1209.6008.
+\bibitem{real} N.~Castronuovo, A.~Dennunzio, and L.~Margara, \href{https://arxiv.org/abs/2612.06376}{Real numbers generated by cellular automata}, arXiv:2612.06376.
+\bibitem{katona} G.~O.~H. Katona, \href{https://www.sciencedirect.com/science/article/pii/S0021980066800248}{On separating systems of a finite set}, J. Combin. Theory \textbf{1}, 174--194 (1966).
+\bibitem{group} M.~Aldridge, O.~Johnson, and J.~Scarlett, \href{https://arxiv.org/abs/1902.06002}{Group testing: An information theory perspective}, arXiv:1902.06002.
+\bibitem{comp} J.~Wu, Y.~Cheng, Z.~Yang, F.~Chu, and J.~He, \href{https://arxiv.org/abs/2310.09320}{A 1.431-competitive algorithm for combinatorial group testing}, arXiv:2310.09320.
+\end{thebibliography}
+\end{document}
