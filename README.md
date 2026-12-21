@@ -1,5 +1,7 @@
 # Finding a Row of Pascal's Triangle from Its Nonzero Entries
 
+Samuil Petkov · Department of Physics, École normale supérieure, Université PSL · 21 December 2026
+
 [Paper](main.pdf) · [LaTeX](main.tex) · [Combined Lean results](PascalResults.lean) · [Replay](PascalResults.log)
 
 ## A first example
@@ -8,7 +10,7 @@ Suppose you know that the row is between 0 and 24. Write it as $n=x+5y$, where b
 
 For row 18 we ask about columns 7, 3, 4, 15 and 20. The answers are yes, yes, no, yes and no. The number of rows still possible falls from 25 to 12, 8, 4, 2 and finally 1. [Run this example](example.py) with `python -B example.py`. Section 3 of the paper explains the other branches.
 
-The ternary result is different. With digits 0, 1 and 2, no joint strategy improves on two questions per digit in the worst case. The first seven exact costs modulo five are 3, 5, 8, 10, 12, 15 and 17. Whether eight digits can be read in 19 questions is open in this work.
+The ternary result is different. With digits 0, 1 and 2, no joint strategy improves on two questions per digit in the worst case. The first seven exact costs modulo five are 3, 5, 8, 10, 12, 15 and 17. For eight digits, this edition gives a lower bound of 19 questions and an upper bound of 20.
 
 ## Reproduce
 

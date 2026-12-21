@@ -1,75 +1,75 @@
 \documentclass[11pt,a4paper,twoside,onecolumn]{article}
 \usepackage[T1]{fontenc}
-\usepackage[width=150mm,height=236mm,centering,headheight=15pt,headsep=17pt,footskip=30pt]{geometry}
-\usepackage[scaled=1.055]{cochineal}
-\usepackage{amsmath}
-\usepackage[cochineal,scaled=1.045]{newtxmath}
+\usepackage[width=150mm,height=236mm,centering,headheight=14pt,headsep=18pt,footskip=28pt]{geometry}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
 \usepackage[expansion=false]{microtype}
-\usepackage{graphicx,booktabs,xcolor,fancyhdr}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,needspace}
 \usepackage{tikz}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage[font=small,labelfont=sc,labelsep=period,margin=1em]{caption}
-\definecolor{ink}{HTML}{183C58}
-\definecolor{copper}{HTML}{A3441D}
+\usepackage[font=small,labelfont=bf,labelsep=period,margin=1em]{caption}
+\definecolor{ink}{HTML}{213E58}
+\definecolor{copper}{HTML}{99451C}
+\definecolor{CrossRef}{HTML}{174A82}
+\definecolor{CitationGreen}{HTML}{006051}
+\definecolor{ExternalLink}{HTML}{78283A}
+\definecolor{ProofLink}{HTML}{633B85}
 \usepackage[colorlinks=true,pdfencoding=auto]{hyperref}
-\hypersetup{pdfauthor={Samuil Petkov},pdftitle={Finding a Row of Pascal's Triangle from Its Nonzero Entries}}
+\hypersetup{pdfauthor={Samuil Petkov},pdftitle={Finding a Row of Pascal's Triangle from Its Nonzero Entries},
+pdfsubject={Adaptive search and binomial coefficients modulo a prime},
+pdfkeywords={MSC 68P10, MSC 11B65, adaptive search, decision trees, binomial coefficients, Lucas's theorem},
+linkcolor=CrossRef,citecolor=CitationGreen,urlcolor=ExternalLink,filecolor=ProofLink,pdfborder={0 0 0}}
+\providecommand{\proofhref}[2]{\href{#1}{\textcolor{ProofLink}{#2}}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\dd}{\mathcal D}
 \linespread{1.075}
 \setlength{\parindent}{1.35em}
-\setlength{\emergencystretch}{1.6em}
-\setlength{\bibsep}{1.35pt plus .2pt}
-\renewcommand{\bibfont}{\linespread{1.04}\small}
+\setlength{\emergencystretch}{1.25em}
+\setlength{\bibsep}{4pt plus 1pt}
+\renewcommand{\bibfont}{\small}
 \raggedbottom
 \widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
 \allowdisplaybreaks[1]
-\setcounter{topnumber}{2}
-\renewcommand{\topfraction}{.88}
-\renewcommand{\bottomfraction}{.72}
-\renewcommand{\textfraction}{.12}
-\pagestyle{fancy}
-\fancyhf{}
+\pagestyle{fancy}\fancyhf{}
 \fancyhead[LE,RO]{\small\thepage}
-\fancyhead[CE]{\small\scshape Samuil Petkov}
-\fancyhead[CO]{\small\scshape Finding a row of Pascal’s triangle}
+\fancyhead[CE]{\footnotesize\textsc{Samuil Petkov}}
+\fancyhead[CO]{\footnotesize\textsc{Searching Pascal's Triangle}}
 \renewcommand{\headrulewidth}{0pt}
 \makeatletter
 \renewcommand\section{\@startsection{section}{1}{\z@}
-  {-2.7ex \@plus -.6ex \@minus -.3ex}{1.25ex \@plus .25ex}
+  {-2.4ex \@plus -.5ex \@minus -.2ex}{1.15ex \@plus .2ex}
   {\normalfont\large\bfseries}}
 \renewcommand\subsection{\@startsection{subsection}{2}{\z@}
-  {-2ex \@plus -.5ex \@minus -.3ex}{.85ex \@plus .2ex}
+  {-1.95ex \@plus -.4ex \@minus -.2ex}{.7ex \@plus .2ex}
   {\normalfont\normalsize\bfseries}}
 \renewcommand\@seccntformat[1]{\csname the#1\endcsname.\enspace}
 \renewcommand\maketitle{%
   \thispagestyle{plain}%
   \begingroup\centering
-  {\fontsize{19}{23}\selectfont\bfseries\@title\par}
-  \vspace{12pt}%
-  {\large\scshape\@author\par}
-  \vspace{4pt}%
+  {\fontsize{19.5}{23.5}\selectfont\bfseries\@title\par}
+  \vspace{13pt}
+  {\large\@author\par}
+  \vspace{4pt}
   {\small Department of Physics, \'Ecole normale sup\'erieure, Universit\'e PSL, Paris, France\par}
-  
+  \vspace{5pt}
   {\small\@date\par}
-  \endgroup\vspace{12pt}}
+  \endgroup\vspace{16pt}}
 \makeatother
 \renewenvironment{abstract}
-  {\begin{list}{}{\leftmargin=1.6em\rightmargin=1.6em\topsep=2pt}
-   \item\relax\small\noindent\textsc{Abstract.}\enspace\ignorespaces}
-  {\end{list}\vspace{6pt}}
-
-\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
-\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
-\newcommand{\NN}{\mathbb N}
-\newcommand{\dd}{\mathcal D}
-\definecolor{CrossRef}{HTML}{174CA0}
-\definecolor{CitationGreen}{HTML}{006955}
-\definecolor{ExternalLink}{HTML}{802F3E}
-\definecolor{ProofLink}{HTML}{693A90}
-\hypersetup{colorlinks=true,linkcolor=CrossRef,citecolor=CitationGreen,urlcolor=ExternalLink,filecolor=ProofLink,pdfborder={0 0 0}}
-\providecommand{\proofhref}[2]{\href{#1}{\textcolor{ProofLink}{#2}}}
+  {\begin{list}{}{\leftmargin=1.5em\rightmargin=1.5em\topsep=0pt}
+   \item\relax\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\medskip\noindent\textit{2020 Mathematics Subject Classification.}\enspace
+   Primary 68P10, Secondary 11B65.\par
+   \smallskip\noindent\textit{Keywords.}\enspace
+   Adaptive search, decision trees, binomial coefficients, Lucas's theorem.
+   \end{list}\vspace{4pt}}
 \begin{document}
 \title{Finding a Row of Pascal's Triangle\\from Its Nonzero Entries}
 \author{Samuil Petkov}
-\date{December 2026}
+\date{21 December 2026}
 \maketitle
 \begin{abstract}
 Let $p$ be prime. A row of Pascal's triangle is chosen among rows $0$ through $p^d-1$. Each question specifies a column and reveals whether the entry in that column is divisible by $p$. We seek the fewest questions needed in the worst case, allowing each choice to depend on the earlier answers. Modulo three the exact cost is $2d$, the same as for reading the digits separately. Modulo five a single question about two digits can save a step. We give a strategy that distinguishes all $3125$ five-digit rows in twelve questions. For six digits we prove that fifteen questions are necessary and sufficient. The lower bound uses only the first four questions along one branch of the search.
@@ -257,12 +257,13 @@ We may search two blocks separately by setting the thresholds outside each block
 \]
 Seven digits take 17 questions by (\ref{bounds}) and the five-plus-two construction. The first seven values are consequently $3,5,8,10,12,15,17$.
 
+\Needspace{5\baselineskip}
 At eight digits, counting leaves gives a lower bound of 19. Splitting the digits into five and three costs $12+8=20$. Six and two give $15+5=20$. A saving of one question here would persist at every multiple of eight, lowering our bound on the cost per digit from $12/5$ to $19/8$. Is there a tree of depth 19?
 
 \section*{Proofs and certificates}
 Lean verifies the general bounds, the split rule, the ternary and mixed cases, the scaling law and the limiting bounds. It proves all seven values modulo five for queries about binomial coefficients. Lean also counts the leaves at each depth of the five-digit tree. As a check on the translation, we followed all 3125 paths a second time, evaluating the binomial coefficients directly. The \proofhref{https://github.com/SamPetkov/pascal-row-search}{companion repository} contains the \proofhref{https://github.com/SamPetkov/pascal-row-search/blob/main/PascalResults.lean}{Lean theorems}, the \proofhref{https://github.com/SamPetkov/pascal-row-search/blob/main/tree-3125.json}{five-digit decision tree} and the code for reproducing Table~\ref{cuts}. AI assisted in the mathematical development, computation and writing.
 
-\begin{thebibliography}{12}
+\begin{thebibliography}{12}\raggedright
 \bibitem{original} \'E.~Lucas, \href{https://www.fq.math.ca/simply-periodic.html}{Th\'eorie des fonctions num\'eriques simplement p\'eriodiques}, Am. J. Math. \textbf{1}, Sec.~XXI, 229--230 (1878).
 \bibitem{lucas} R.~Me\v{s}trovi\'c, \href{https://arxiv.org/abs/1409.3820}{Lucas' theorem: Its generalizations, extensions and applications}, arXiv:1409.3820.
 \bibitem{fine} N.~J. Fine, \href{https://doi.org/10.2307/2304500}{Binomial coefficients modulo a prime}, Am. Math. Monthly \textbf{54}, 589 (1947).
